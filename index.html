@@ -372,6 +372,50 @@ body:not(.ready) .hero * { animation-play-state: paused !important; }
   .cta h2 { font-size: 60px; }
   .hero-stats .stat-value { font-size: 30px; }
 }
+
+/* Detalhes do texto do hero */
+.hero-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; font-family: 'Playfair Display', serif; font-style: italic; font-size: 16px; color: var(--text-secondary); opacity: 0; animation: fadeIn 0.8s ease 0.2s forwards; }
+.hero-kicker::before { content: ''; width: 36px; height: 1px; background: var(--champagne-gold); flex-shrink: 0; }
+.hero p strong { color: #fff; font-weight: 600; }
+.hero p mark { background: none; color: var(--champagne-gold); font-weight: 600; animation: markGlow 2.2s ease-in-out infinite alternate; }
+@keyframes markGlow { 0% { text-shadow: 0 0 0 rgba(214,182,106,0); } 100% { text-shadow: 0 0 28px rgba(214,182,106,0.55); } }
+@media (prefers-reduced-motion: reduce) { .hero p mark { animation: none; text-shadow: 0 0 14px rgba(214,182,106,0.5); } }
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; max-width: 520px; margin-bottom: 32px; opacity: 0; animation: fadeIn 0.8s ease 0.7s forwards; }
+.hero-tags li { display: flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px dashed rgba(214,182,106,0.45); font-size: 12px; font-weight: 500; color: var(--text-secondary); }
+.hero-tags li::before { content: '\2726'; color: var(--champagne-gold); }
+.hero h1 .w.g { position: relative; padding-bottom: 6px; }
+.hero h1 .w.g::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--champagne-gold), transparent); transform: scaleX(0); transform-origin: left; animation: underline 1s ease 1.9s forwards; }
+@keyframes underline { to { transform: scaleX(1); } }
+
+/* Detalhes animados no celular e tablet */
+@media (max-width: 1023px) {
+  .hero { padding-bottom: 48px; }
+  .hero-actions { margin-bottom: 0; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-mockup { display: block; width: 100%; max-width: 480px; margin: 40px auto 84px; }
+  .hero-mockup iframe { height: 240px; }
+  .hero-mockup .phone { right: -8px; width: 104px; bottom: -40px; }
+  .hero-mockup .phone-screen { height: 160px; }
+  .hero-mockup .phone-screen iframe { height: 229px; }
+  .mo-grid { inset: -40px -24px; }
+  .mo-ring { width: 280px; height: 280px; top: -50px; right: -40px; }
+  .mo-arc { left: 0; width: 100%; }
+  .mo-star.s1 { top: -36px; right: 12px; width: 52px; height: 52px; }
+  .mo-star.s3 { right: -10px; }
+  .mo-chips { left: -8px; top: 36px; gap: 8px; }
+  .mo-chips span { font-size: 14px; padding: 3px 10px; }
+  .mo-counter { left: -8px; bottom: -34px; padding: 10px 52px 10px 14px; }
+  .mo-num { font-size: 28px; }
+  .mo-lbl { font-size: 12px; }
+  .mo-bars { right: 10px; top: 12px; height: 22px; }
+  .mo-caption { font-size: 22px; bottom: -82px; }
+  .mo-words { width: 150px; }
+}
+@media (max-width: 639px) {
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; }
+  .hero-stats .divider { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hero h1 .w.g::after { animation: none; transform: none; } }
 </style>
 </head>
 <body>
@@ -424,13 +468,20 @@ body:not(.ready) .hero * { animation-play-state: paused !important; }
         <div class="hero-badge" style="opacity:0;animation:fadeIn 0.6s ease 0.1s forwards">
           <span class="hero-badge-dot"></span>3 anos de experi&ecirc;ncia
         </div>
+        <div class="hero-kicker">Ag&ecirc;ncia web em Carazinho, RS</div>
         <h1 id="heroTitle">
           <span class="line"><span class="line-inner" id="line1"></span></span>
           <span class="line"><span class="line-inner" id="line2"></span></span>
         </h1>
         <p style="opacity:0;animation:fadeIn 0.8s ease 0.6s forwards">
-          Da estrat&eacute;gia ao c&oacute;digo, criamos sites de alto impacto que posicionam sua marca no topo e convertem visitantes em clientes fi&eacute;is.
+          <strong>Da estrat&eacute;gia ao c&oacute;digo</strong>, criamos sites de alto impacto que posicionam sua marca no topo e <mark>convertem visitantes em clientes</mark> fi&eacute;is.
         </p>
+        <ul class="hero-tags">
+          <li>Websites Premium</li>
+          <li>Landing Pages</li>
+          <li>SEO &amp; Performance</li>
+          <li>Manuten&ccedil;&atilde;o &amp; Suporte</li>
+        </ul>
         <div class="hero-actions" style="opacity:0;animation:fadeIn 0.8s ease 0.8s forwards">
           <a href="#cta" class="btn-primary">
             <span class="shine"></span>Solicitar Or&ccedil;amento
@@ -712,12 +763,12 @@ const projectsData = [
 ]
 
 const testimonialsData = [
-  { name: 'Carlos Mendes', company: 'Brasa Burguer', text: 'A JMG transformou nossa presença digital. O site ficou incrível e as vendas online dispararam!', rating: 5, initials: 'CM' },
-  { name: 'Ana Oliveira', company: 'NovaVista Imóveis', text: 'Profissionalismo e qualidade excepcionais. Entregaram antes do prazo com um resultado acima do esperado.', rating: 5, initials: 'AO' },
-  { name: 'Lucas Santos', company: 'GreenLife Shop', text: 'Melhor agência que já trabalhamos. O e-commerce ficou lindo e a taxa de conversão aumentou 40%.', rating: 5, initials: 'LS' },
-  { name: 'Julia Costa', company: 'UrbanMove', text: 'A landing page que a JMG criou para nós gerou mais de 200 leads em apenas uma semana!', rating: 5, initials: 'JC' },
-  { name: 'Rafael Lima', company: 'Solaris Energy', text: 'Site institucional impecável. A integração com o blog e o simulador solar ficaram perfeitos.', rating: 5, initials: 'RL' },
-  { name: 'Fernanda Rocha', company: 'BlueCore Tech', text: 'Equipe extremamente talentosa e comprometida. Nosso site B2B nunca teve tanta performance.', rating: 5, initials: 'FR' },
+  { name: 'Vanessa Tatsch', company: 'Delícias Doces', text: 'A JMG entendeu a essência da minha doceria. A landing page ficou linda e os pedidos pelo WhatsApp aumentaram muito!', rating: 5, initials: 'VT' },
+  { name: 'Marcos Daniel Lima', company: 'JM3 Estruturas Metálicas', text: 'O site institucional passou muito mais credibilidade para a JM3. Atendimento sério e resultado profissional.', rating: 5, initials: 'ML' },
+  { name: 'Roger', company: 'Phoenix Estética Automotiva', text: 'O site da Phoenix ficou com a cara da nossa marca. Visual forte e os clientes já chegam sabendo o que querem.', rating: 5, initials: 'RO' },
+  { name: 'João', company: 'JG Delazzari', text: 'Ficou um site premium, à altura do nosso trabalho. Os clientes elogiam e o agendamento ficou bem mais fácil.', rating: 5, initials: 'JO' },
+  { name: 'Lucas Eduardo', company: 'LV Estética Automotiva', text: 'Site rápido, bonito e com agendamento direto. Melhorou muito a nossa presença online em Passo Fundo.', rating: 5, initials: 'LE' },
+  { name: 'Alberto Guera', company: 'AVANT Studio', text: 'A JMG entregou um site institucional elegante e de alto nível, exatamente como a gente imaginava.', rating: 5, initials: 'AG' },
 ]
 
 const faqData = [
